@@ -64,9 +64,11 @@ struct VisualizerView: View {
                 guard args.contains("-demo") else { return }
                 if args.contains("dijkstra") { model.algorithm = .dijkstra }
                 if args.contains("greedy") { model.algorithm = .greedy }
-                try? await Task.sleep(for: .milliseconds(300))
+                // Recording mode: wait for the launch animation to finish, then play at a brisk speed.
+                if args.contains("-animate") { model.speed = 0.85 }
+                try? await Task.sleep(for: .milliseconds(args.contains("-animate") ? 1500 : 300))
                 if args.contains("greedy") { model.scatter() } else { model.generateMaze() }
-                model.run(animated: false)
+                model.run(animated: args.contains("-animate"))
             }
         }
     }

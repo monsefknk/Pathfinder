@@ -11,7 +11,7 @@ Draw walls and mud with your finger, generate a maze, and watch **BFS, DFS, Dijk
 it was visited, so you can see the difference between a flood fill and a heuristic search at a glance.
 
 <p align="center">
-  <img src="screenshots/astar.png" width="250" alt="A* solving a maze">
+  <img src="screenshots/astar.gif" width="250" alt="A* exploring a maze step by step, then drawing the shortest path">
   <img src="screenshots/dijkstra.png" width="250" alt="Dijkstra solving a maze">
   <img src="screenshots/greedy.png" width="250" alt="Greedy best-first on random walls">
 </p>
